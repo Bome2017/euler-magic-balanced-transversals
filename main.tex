@@ -1,0 +1,461 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{enumitem}
+\setlist[enumerate,1]{label=(\roman*)}
+\usepackage[letterpaper,hmargin=1.03in,top=0.96in,bottom=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quantitative properness and balanced transversal partitions of rational orthogonal matrices},pdfauthor={Sanjit Singh Mehat}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}\newcommand{\wt}{\widehat}
+
+\title[Quantitative properness of rational orthogonal matrices]{Quantitative properness and balanced transversal partitions of rational orthogonal matrices}
+\author{Sanjit Singh Mehat}
+\address{Independent Researcher}
+\date{6 December 2026, revised 11 December 2026}
+\subjclass[2020]{Primary 15B10; Secondary 05B15, 15B51, 11D09}
+\keywords{Euler magic matrix, magic square of squares, orthostochastic matrix, Latin square, transversal, Walsh transform}
+
+\begin{document}
+\begin{abstract}
+An Euler magic matrix is \emph{proper} if its squared entries are pairwise distinct. We study a quantitative form of properness: how far apart can the $N^2$ squared entries of a rational orthogonal matrix be when all of them lie in the window $|NQ_{ij}^2-1|<\eps$? Summing adjacent gaps bounds the minimum gap by $U_N(\eps)=2\eps/(N(N^2-1))$. Since no four distinct rational squares form an arithmetic progression, no rational orthogonal matrix of order $N\ge2$ has equally spaced, pairwise distinct squared entries. For every $N=4^k$ with $k\ge2$ and every $0<\eps\le3/200$ we construct rational orthogonal matrices whose minimum squared-entry gap exceeds $(1-\eps)\,U_N(\eps)/(1+1.3\eps)$ and whose entrywise squares sum to one along every XOR translate $x\mapsto x\oplus c$, that is, on every symbol class of the Cayley table of $\F_2^{2k}$. These $N$ classes partition the cells and include both diagonals, so the matrices are proper Euler magic matrices. The ratio to the packing bound therefore tends to one as $\eps\to0$, uniformly in $N$. At order four, by contrast, balance on all four XOR translates allows at most eight distinct squared entries, a bound attained by a rational matrix, so the restriction $k\ge2$ cannot be removed. The construction permutes the rows of a tensor product of rational quaternion matrices whose squared-entry arrays have two additional vanishing Walsh coefficients. The proof combines exact polynomial certificates, two finite binary certificates and uniform estimates.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{Euler magic matrices}
+In 1770 Euler sent Lagrange a $4\times4$ array of integers whose squares form a magic square, and published a rational parametrization of such arrays~\cite{euler1770}; see Boyer~\cite{boyer} and Oswald--Steuding~\cite{oswald} for the history. In matrix language, a nonzero integer or rational matrix $M$ of order $n$ is an \emph{Euler magic matrix} if $MM^{\mathsf T}=\gamma I$ for some $\gamma\ne0$ and both diagonals satisfy
+\[
+ \sum_i M_{i,i}^2=\sum_i M_{i,n-1-i}^2=\gamma .
+\]
+It is \emph{proper} if its $n^2$ squared entries are pairwise distinct. M\"uller treated orders three and eight~\cite{muller}, and Kominers constructed a proper example of order five~\cite{kominers}. The author gave an order-six example~\cite{six} and tensor constructions in orders $3^k$~\cite{tensor}. The Householder construction in~\cite{householder} extends M\"uller's order-five family to every order at least eight. Section~1 of~\cite{householder} also records M\"uller's report of a construction by Kominers for every order at least six using left and right Givens transformations. At order seven, the author documented a $461^2$ witness in September 2026. Kishore released an equivalent representative on 27 November~\cite{kishore}, before the author's supplement appeared on 6 December. These records leave first discovery and any transmission between the authors undetermined.
+
+Dividing by $\sqrt\gamma$ when $\gamma$ is a square gives a rational orthogonal matrix $Q$. Its entrywise square $B=Q\circ Q$ is orthostochastic, hence doubly stochastic, and the Euler conditions say that $B$ has sum one on the main and the reverse diagonal.
+
+\subsection{Quantitative properness}
+Properness only requires distinct squared entries. We ask how well they can be \emph{separated}. For an orthogonal matrix $Q$ of order $N\ge2$ let
+\[
+ \Delta(Q)=\min\{|Q_{ij}^2-Q_{kl}^2|:(i,j)\ne(k,l)\}.
+\]
+For $\eps>0$ consider the open window
+\begin{equation}\label{eq:window}
+ \frac{1-\eps}{N}<Q_{ij}^2<\frac{1+\eps}{N}\qquad\text{for all }i,j .
+\end{equation}
+Sorting the $N^2$ squared entries and summing the $N^2-1$ adjacent gaps shows that every matrix satisfying \eqref{eq:window} has
+\[
+ \Delta(Q)<U_N(\eps)=\frac{2\eps}{N(N^2-1)} .
+\]
+The open endpoints make the inequality strict. The bound is a supremum over all sets of $N^2$ real numbers in the window, and orthogonality is not used. The next proposition shows that rationality rules out the configuration that would attain it, independently of the window.
+
+\begin{proposition}\label{prop:fermat}
+Let $Q$ be a real orthogonal matrix of order $N\ge2$ with pairwise distinct squared entries, and let $\sigma(Q)=\max_{i,j}Q_{ij}^2-\min_{i,j}Q_{ij}^2$. Then
+\[
+ (N^2-1)\,\Delta(Q)\le\sigma(Q),
+\]
+with equality if and only if the squared entries form an arithmetic progression. If $Q$ is rational, the inequality is strict.
+\end{proposition}
+\begin{proof}
+Let $b_1<\cdots<b_{N^2}$ be the squared entries. Then $\sigma(Q)=\sum_{m}(b_{m+1}-b_m)\ge(N^2-1)\Delta(Q)$, with equality if and only if every gap equals $\Delta(Q)$. If $Q$ is rational and equality holds, then $b_1<b_2<b_3<b_4$ are four distinct squares of rational numbers in arithmetic progression. Clearing denominators gives four distinct integer squares in arithmetic progression. No such progression exists: this was stated by Fermat and proved by Euler; see Conrad~\cite{conrad} for a modern account.
+\end{proof}
+
+If the squared entries are pairwise distinct and satisfy \eqref{eq:window}, then $\Delta(Q)>0$ and $\sigma(Q)<2\eps/N$, so
+\[
+ \frac{\Delta(Q)}{U_N(\eps)}<\rho(Q),\qquad \rho(Q)=\frac{(N^2-1)\,\Delta(Q)}{\sigma(Q)},
+\]
+and Proposition~\ref{prop:fermat} gives $\rho(Q)<1$ for every such rational $Q$. If squared entries coincide, $\Delta(Q)=0$, and if all are equal the span-normalized ratio is undefined. Both ratios measure how close the squared entries come to being equally spaced. The main result shows that, for rational matrices with a full balanced partition, both can be made arbitrarily close to one.
+
+\subsection{Main result}
+For $N=2^n$ index rows and columns by $\F_2^n$ and write $\oplus$ for addition in $\F_2^n$, that is, bitwise XOR of binary indices.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge2$, $N=4^k$, and $0<\eps\le3/200$. There is a rational orthogonal matrix $Q$ of order $N$, explicit when $\eps$ is rational, such that:
+\begin{enumerate}
+\item every squared entry lies in the window \eqref{eq:window};
+\item all $N^2$ squared entries are distinct and
+\[
+ \Delta(Q)>\frac{1-\eps}{1+(13/10)\eps}\,U_N(\eps);
+\]
+\item for every $c\in\F_2^{2k}$,
+\[
+ \sum_{x\in\F_2^{2k}}Q_{x,x\oplus c}^2=1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The $N$ permutations $x\mapsto x\oplus c$ are pairwise cell-disjoint and cover all cells: the cell $(x,y)$ lies on the translate with $c=x\oplus y$. The shift $c=0$ is the main diagonal, and the shift by the all-ones word is $y=N-1-x$, the reverse diagonal.
+
+\begin{corollary}\label{cor:euler}
+For every $N=4^k$ with $k\ge2$ there are rational orthogonal matrices that are proper Euler magic matrices, have a full partition into $N$ balanced permutation transversals, and satisfy
+\[
+ \frac{\Delta(Q)}{U_N(\eps)}\to1\quad\text{and}\quad\rho(Q)\to1\qquad(\eps\to0),
+\]
+uniformly in $k$. Clearing a common denominator gives proper integer Euler magic matrices whose Gram scalar is a square.
+\end{corollary}
+\begin{proof}
+Item~(iii) with $c=0$ and with $c$ the all-ones word gives the diagonal conditions. The limits follow from item~(ii) and $\Delta(Q)/U_N(\eps)<\rho(Q)<1$.
+\end{proof}
+
+For example, the guaranteed ratio $\Delta(Q)/U_N(\eps)$ exceeds $0.9661$ at $\eps=3/200$, $0.9863$ at $\eps=3/500$, and $0.9977$ at $\eps=1/1000$, for every admissible $N$. The limit in Corollary~\ref{cor:euler} is taken as $\eps\to0$. We make no claim about the limit as $N\to\infty$ at fixed $\eps$. Proposition~\ref{prop:four} shows that the restriction $k\ge2$ cannot be removed: no orthogonal matrix of order $4$ with distinct squared entries is balanced on all four XOR translates. Orders that are not powers of four are not covered.
+
+\subsection{Balanced Latin classes}\label{sec:intro-latin}
+The XOR translates are the symbol classes of the Latin square $L(x,y)=x\oplus y$, the Cayley table of $\F_2^n$. Item~(iii) of Theorem~\ref{thm:main} says that $B=Q\circ Q$ has sum one on every symbol class of this Latin square. For a doubly stochastic $B$ indexed by $\F_2^n$ define
+\[
+ \wt B(s,t)=\frac1{N^2}\sum_{x,y}B_{xy}(-1)^{s\cdot x+t\cdot y}.
+\]
+Expanding $B$ in characters gives
+\[
+ \sum_xB_{x,x\oplus c}=N\sum_s\wt B(s,s)(-1)^{s\cdot c},
+\]
+so all $N$ classes are balanced if and only if $\wt B(s,s)=0$ for every $s\ne0$. The construction below produces these zeros by a row permutation of a tensor product. Combinatorial analogues of this condition, for integer squares rather than orthostochastic matrices, include pandiagonal and most-perfect magic squares~\cite{lorch}, and Oswald and Steuding~\cite{oswald} point out a pair of orthogonal Latin squares underlying Euler's $4\times4$ parametrization. Latin, semiclassical and quantum magic squares are compared in~\cite{delascuevas}.
+
+\subsection{Related work}
+The ingredients are classical: the quaternion description of $SO(4)$ by left and right multiplication, which underlies Euler's $4\times4$ family~\cite{oswald,pirsic}, tensor products, Walsh analysis and fast Kronecker application. The author's earlier ternary construction~\cite{tensor} already creates the Euler diagonal identities by reindexing the rows of a tensor product. Here the factors have order four, the reindexing is binary, and two extra vanishing Walsh coefficients of the seed replace a support condition that holds for arbitrary factors.
+
+Near-flatness by itself is not the point. At $N=4^k$ the normalized Sylvester--Hadamard matrix is rational and exactly flat, and generic rational orthogonal matrices near it are proper. Approximately flat orthogonal matrices are of interest mainly in orders where no Hadamard matrix exists or is known: see Jaming--Matolcsi~\cite{jaming}, the almost Hadamard matrices of Banica, Nechita and \.Zyczkowski~\cite{banica}, the asymptotically optimal approximate Hadamard matrices of Alexeev, Jasper and Mixon~\cite{alexeev}, and approximate real mutually unbiased bases~\cite{kumar}. Orthostochastic and unistochastic matrices of small order are studied geometrically in~\cite{bengtsson,chen}. We did not find in these sources, or in the literature on magic squares of squares~\cite{boyer,oswald,pirsic,muller}, a treatment of the separation of squared entries or of balance on all classes of a Latin square for orthostochastic matrices.
+
+\subsection{Organization}
+Section~\ref{sec:seed} constructs the rational seed. Section~\ref{sec:partition} turns its two extra Walsh zeros into the full partition. Sections~\ref{sec:estimates} and~\ref{sec:spacing} prove the gap bound. Section~\ref{sec:more} counts further balanced permutations. Section~\ref{sec:checks} describes the exact verification supplied with the paper, and Section~\ref{sec:four} treats order four.
+
+\section{A rational seed with two Walsh zeros}\label{sec:seed}
+For a four-vector $a$, let
+\[
+ L(a)=\begin{pmatrix}
+ a_0&-a_1&-a_2&-a_3\\
+ a_1&a_0&-a_3&a_2\\
+ a_2&a_3&a_0&-a_1\\
+ a_3&-a_2&a_1&a_0
+ \end{pmatrix},\quad
+ R(a)=\begin{pmatrix}
+ a_0&-a_1&-a_2&-a_3\\
+ a_1&a_0&a_3&-a_2\\
+ a_2&-a_3&a_0&a_1\\
+ a_3&a_2&-a_1&a_0
+ \end{pmatrix}.
+\]
+Direct multiplication gives $L(a)L(a)^{\mathsf T}=R(a)R(a)^{\mathsf T}=\|a\|^2 I$.
+Define
+\[
+ c_\pm(z)=\frac{1\pm2z-z^2}{2(1+z^2)},
+ \qquad c_+(z)^2+c_-(z)^2=\frac12,
+\]
+and
+\begin{align*}
+ a(x)&=\bigl(c_+(x/2),c_-(x/2),c_+(3x/2),c_-(3x/2)\bigr),\\
+ b(x)&=\bigl(c_+(7x/4),c_+(9x/4),c_-(9x/4),c_-(7x/4)\bigr),\\
+ A(x)&=L(a(x))R(b(x)).
+\end{align*}
+Both quaternion vectors have norm one. Thus $A(x)$ is orthogonal for real $x$ and rational for rational $x$.
+
+Index each of the four rows and columns by its two-bit vector, with the least significant bit first, and set
+\[
+ W_{s,i}=(-1)^{s\cdot i},\qquad
+ W=\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}.
+\]
+For $E=A\circ A$, the following two identities hold:
+\begin{align*}
+ (WEW)_{22}&=4(a_0^2+a_1^2-a_2^2-a_3^2)
+                (b_0^2+b_1^2-b_2^2-b_3^2)=0,\\
+ (WEW)_{33}&=4(a_0^2-a_1^2-a_2^2+a_3^2)
+                (b_0^2-b_1^2-b_2^2+b_3^2)=0.
+\end{align*}
+The first vanishes through $a$, the second through $b$. The row and column norm identities also give $(WEW)_{s0}=(WEW)_{0s}=0$ for $s\ne0$.
+
+At $x=0$ every entry of $A$ has absolute value $1/2$. The derivatives at $x=0$ of the sixteen normalized energies $4A_{ij}(x)^2$ are
+\[
+ (s_{ij})=\begin{pmatrix}
+ -9&1&-3&11\\15&-7&5&-13\\9&-1&3&-11\\-15&7&-5&13
+ \end{pmatrix},
+\]
+which are exactly the sixteen odd integers $-15,-13,\ldots,15$. The seed itself is not claimed to satisfy the two Euler diagonal conditions or to have a full balanced partition. Those conditions are created at the tensor level.
+
+\subsection{Integer polynomial representation}
+Put $d_m=16+m^2x^2$ and $n_m^\pm=16\pm8mx-m^2x^2$, and set
+\begin{align*}
+ \alpha&=(n_2^+d_6,n_2^-d_6,n_6^+d_2,n_6^-d_2),\\
+ \beta&=(n_7^+d_9,n_9^+d_7,n_9^-d_7,n_7^-d_9),\\
+ M&=L(\alpha)R(\beta),\qquad h=4d_2d_6d_7d_9.
+\end{align*}
+Then $A=M/h$, $MM^{\mathsf T}=h^2I$, and $M,h$ have integer coefficients and degree at most eight. Also $h>0$ for every real $x$.
+
+\section{From two missing coefficients to a full partition}\label{sec:partition}
+The argument in this section applies to any orthogonal order-four matrices whose squared-entry arrays have the same Walsh zeros, not only to the family above. For a $4\times4$ array $B$, define
+\[
+ \wt B(s,t)=\frac1{16}\sum_{i,j\in\F_2^2}B_{ij}(-1)^{s\cdot i+t\cdot j}.
+\]
+For a doubly stochastic array, $\wt B(0,0)=1/4$, and the coefficients with exactly one zero index vanish. The seed has the additional zeros $(s,t)=(2,2),(3,3)$.
+
+\subsection{Two finite binary certificates}
+Let $C_2,C_3$ be the binary matrices whose columns are encoded, least significant bit first, by
+\[
+ C_2:\ [6,11,5,15],\qquad
+ C_3:\ [37,58,27,6,38,10].
+\]
+Thus $C_2$ is $4\times4$ and $C_3$ is $6\times6$. Both are invertible over $\F_2$. For every nonzero vector $s$, at least one two-bit block $j$ of the pair $(s,C_rs)$ satisfies
+\[
+ \text{exactly one of }s_j,(C_rs)_j\text{ is zero},\quad\text{or}\quad
+ (s_j,(C_rs)_j)\in\{(2,2),(3,3)\}.                 \tag{$*$}
+\]
+There are $15$ and $63$ vectors to check, respectively. The supplementary programs check them exhaustively in exact binary arithmetic, and an independent implementation checks all allowed tensor Fourier basis arrays.
+
+Every $k\ge2$ is a sum of twos and threes. For even $k$ use only two-blocks; for odd $k$ use one three-block followed by two-blocks. Let $C$ be the corresponding direct sum of copies of $C_2$ and $C_3$, and let $P=C^{\mathsf T}$. Property $(*)$ holds for $C$, because every nonzero vector has a nonzero component in at least one summand. For reproducibility, the row maps have encoded columns
+\[
+ C_2^{\mathsf T}: [14,11,13,10],\quad
+ C_3^{\mathsf T}: [5,62,25,38,6,19].
+\]
+
+\begin{lemma}\label{lem:fourier}
+Let $A_1,\ldots,A_k$ be orthogonal order-four matrices whose squared-entry arrays have the two specified Walsh zeros. Index rows and columns by $\F_2^{2k}$, grouped into two-bit blocks, and define
+\[
+ Q_{x,y}=\prod_{j=1}^k (A_j)_{(Px)_j,y_j}.
+\]
+Then $Q$ is orthogonal and every permutation $x\mapsto x\oplus c$ of $\F_2^{2k}$ is balanced.
+\end{lemma}
+\begin{proof}
+$Q$ is a row permutation of a tensor product, so it is orthogonal. Write $B_j=A_j\circ A_j$. Fourier inversion and orthogonality of characters give
+\[
+ \sum_x Q_{x,x\oplus c}^2
+ =N\sum_s\Bigl(\prod_j\wt B_j\bigl(s_j,(Cs)_j\bigr)\Bigr)(-1)^{(Cs)\cdot c}.
+\]
+Indeed the frequency in $x$ is $P^{\mathsf T}s+t=Cs+t$, which vanishes exactly when $t=Cs$. Every nonzero $s$ contributes zero by $(*)$, and the term $s=0$ contributes $N(1/4)^k=1$.
+\end{proof}
+
+A row permutation preserves the multiset of entries, so the packing estimates below transfer unchanged from the tensor product to $Q$.
+
+\section{Uniform quantitative seed estimates}\label{sec:estimates}
+Let $\delta=1/1000$, $H=h/h(0)$, and $f_e=M_e/M_e(0)$ for a seed cell $e$. Then $f_e(0)=H(0)=1$, and
+\[
+ 4A_e(x)^2=f_e(x)^2/H(x)^2,\qquad H(x)=\prod_{m\in\{2,6,7,9\}}(1+m^2x^2/16)\ge1.
+\]
+Order the sixteen $f_e$ by their derivative at zero. The derivatives are $-15/2,-13/2,\ldots,15/2$. Write $f_-,f_+$ for the two extreme functions and define
+\[
+ \ell(x)=2x-33x^2,\qquad S(x)=30x+3x^2.
+\]
+On $0<x\le\delta$ we certify:
+\begin{enumerate}
+\item every adjacent normalized-energy log gap exceeds $\ell(x)$;
+\item the entire normalized-energy log span is less than $S(x)$;
+\item every normalized energy obeys $|4A_e(x)^2-1|<15x+21x^2$.
+\end{enumerate}
+
+The certificate is a finite algebraic computation, so the constants are independently reproducible. For a polynomial $p$, put
+\[
+ T_j(p)=\sum_{m\ge j}|[x^m]p|\,\delta^{m-j}.
+\]
+For each adjacent pair $f,g$, form
+\[
+ V=4(g-f)-\ell\,(g+f),
+\]
+and for the span form
+\[
+ V_* =S f_-f_+-(f_+^2-f_-^2).
+\]
+Their constant and linear coefficients vanish. Exact rational coefficient sums give
+\begin{center}
+\begin{tabular}{lc}\toprule
+Check&Certified comparison (rounded display)\\\midrule
+$\max_e T_1(f_e)$&$<8$\\
+$\min_{\mathrm{adjacent}}([x^2]V-\delta T_3(V))$&$1.467612062>1$\\
+$[x^2]V_*-\delta T_3(V_*)$&$1.009152671>1$\\
+$\max_{e\in\{-,+\}}T_2(f_e^2-H^2-s_exH^2)$&$20.392212932<21$\\\bottomrule
+\end{tabular}
+\end{center}
+The comparisons are made with exact fractions, and the decimals are for display only. The first bound makes every $f_e$ positive. The next two make $V$ and $V_*$ strictly positive. For $r\ge1$,
+\[
+ \frac{2(r-1)}{r+1}\le\log r\le\frac{r-r^{-1}}2,
+\]
+as one checks by differentiation. Taking $r=g/f$ proves the adjacent log bound, since the energy ratio is $(g/f)^2$. The endpoint ratio proves the span bound. The final coefficient estimate, divided by $H^2\ge1$, bounds the two extreme energies relative to their linear terms, and the established ordering bounds all intermediate energies as well.
+
+\section{Spacing the factors without losing the packing constant}\label{sec:spacing}
+For rational $0<t\le\delta$, choose
+\[
+ x_1=t,\qquad x_{j+1}=\frac{x_j}{16(1+17x_j)},\qquad A_j=A(x_j).
+\]
+For $y=x/[16(1+17x)]$, direct calculation gives
+\[
+ \ell(x)-\ell(y)-S(y)=2x-32y-33x^2+30y^2>0,
+\]
+because $2x-32y=34x^2/(1+17x)>33x^2$ on this interval.
+
+Two different tensor cells correspond to different sequences of seed cells. Let $i$ be their first differing factor. The absolute log-energy difference in that factor exceeds $\ell(x_i)$. Telescoping bounds the sum of the later spans by $\ell(x_i)-\ell(x_k)$. The inequality is strict when $i<k$. When $i=k$, the sum is empty and both sides are zero. Therefore the absolute log ratio of any two distinct squared tensor entries exceeds $\ell(x_k)>0$. This proves properness for every $k$, before reindexing and without enumerating the entries.
+
+Set
+\[
+ D=\frac{272}{15},\qquad v=16^{-(k-1)}=\frac{16}{N^2}.
+\]
+Inverting the recurrence gives
+\begin{equation}
+ x_k=\frac{vt}{1+D(1-v)t},\qquad
+ \ell(x_k)\ge\frac{2vt}{1+Dt}.\label{eq:xk}
+\end{equation}
+For the last inequality, put $h_0=1+D(1-v)t$. After cancellation the claim is $D h_0\ge(33/2)(1+Dt)$, which follows from $D>(33/2)(1+D\delta)$.
+
+\subsection{Calibrating the prescribed window}
+Let $u=1-N^{-2}$, $c=7/5$ and $b=12/5=c+1$. Put $d_j=15x_j(1+cx_j)$, so every seed energy differs from one by less than $d_j$. For $s_0=\sum_jd_j$ and $T=\sum_{j\ge2}d_j$,
+\[
+ s_0\le16ut(1+ct),\qquad T\le t(1+ct)<1.
+\]
+The sum of the degree-$r$ monomials in $\prod(1+d_j)-1$ is at most $s_0T^{r-1}$: select the earliest index, after which all remaining indices are at least two. Hence
+\begin{equation}
+ |NQ_e^2-1|\le\prod_j(1+d_j)-1\le\frac{s_0}{1-T}
+ <\frac{16ut}{1-bt}.\label{eq:calib}
+\end{equation}
+The final inequality uses $(1+ct)(1-bt)<1-t(1+ct)$, valid for $t>0$ and $b=c+1>1$.
+For rational $0<\eps\le3/200$, choose explicitly
+\[
+ t=\frac{\eps}{16(1-N^{-2})+(12/5)\eps}.
+\]
+Since $N\ge16$, $16u\ge255/16$, so $t<\delta$. Inequality \eqref{eq:calib} gives the strict window \eqref{eq:window}.
+
+If $a<b'$ are two squared entries, then $b'-a=a(\exp(\log(b'/a))-1)$, and $\exp(z)-1\ge z$ for $z\ge0$. Combining the window with \eqref{eq:xk} yields
+\[
+ \Delta(Q)>\frac{32t(1-\eps)}{N^3(1+Dt)}.
+\]
+Dividing by $U_N(\eps)$ gives the stronger intermediate estimate
+\begin{equation}
+ \frac{\Delta(Q)}{U_N(\eps)}>
+ \frac{1-\eps}{1+\dfrac{D+b}{16u}\eps}
+ >\frac{1-\eps}{1+(13/10)\eps},\label{eq:ratio}
+\end{equation}
+because
+\[
+ \frac{D+b}{16u}\le\frac{4928}{3825}<\frac{13}{10}.
+\]
+For an irrational $\eps$, approximate it from below by rational tolerances. The strict margin between the two bounds in \eqref{eq:ratio}, together with continuity, gives a rational tolerance close enough that its matrix satisfies the conclusion for the original $\eps$. No irrational entries are introduced. Together with Lemma~\ref{lem:fourier}, this proves Theorem~\ref{thm:main}.
+
+\section{Further balanced permutations}\label{sec:more}
+The $N$ XOR translates are not the only balanced permutations. Group the seed factors into the order-$16$ and order-$64$ blocks of the direct-sum construction. Since $P$ is block diagonal, $Q$ is a tensor product of these blocks, and by Lemma~\ref{lem:fourier} each block has its own full partition by XOR translates.
+
+Fix an order of the blocks, with sizes $d_1,\ldots,d_m$ in that order. For each block choose a local XOR shift as an arbitrary function of the input digits of the earlier blocks. The resulting map is a permutation, since its input digits can be recovered one block at a time from its output. Its transversal sum is one: sum over the digit of the last block first, where the earlier digits fix a balanced local permutation, and repeat backwards. Distinct shift functions give distinct permutations, so one block order already gives
+\[
+ \prod_{j=1}^m d_j^{\prod_{i<j}d_i}
+\]
+balanced permutations. Placing the order-$64$ block first in the odd case, this yields the lower bounds in the middle column of the table below. They are exponential in $N$; a uniform weaker bound is $4^{(N-1)/21}$. Only the $N$ XOR translates are claimed to be mutually disjoint.
+
+\begin{center}
+\begin{tabular}{lll}\toprule
+Exponent&Balanced permutations&Independent linear relations\\\midrule
+$k=2m$&$16^{(N-1)/15}$&$N^2-241^m$\\
+$k=3+2m$&$64\cdot16^{(N-64)/15}$&$N^2-4033\cdot241^m$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The last column counts linearly independent linear relations satisfied by the squared entries, namely differences of transversal sums of these balanced permutations. Here the permutations of \emph{every} block order are used. In a block of order $d$, the indicators of its $d$ XOR translates span a difference space $D_d$ of dimension $d-1$ inside the $d^2$-dimensional cell space of that block. Take any block order in which a chosen block comes last, and change its shift at a single prefix. The difference of the two indicators is the tensor product of a unit vector at a cell of the other blocks with a difference vector in the chosen block. Every cell of the other blocks lies on one of their local translates, so all such products occur. Letting each block in turn come last, the differences span
+\[
+ \sum_j\Bigl(\bigotimes_{i\ne j}\R^{d_i^2}\Bigr)\otimes D_{d_j},
+\]
+and nothing more. Indeed, let $D_{d}^{\perp}$ be the cell functions $f$ of a block with the same sum along each of its $d$ translates. For $w=\bigotimes_jf_j$ with $f_j\in D_{d_j}^{\perp}$, summing over the last block first, as above, shows that $w$ has the same inner product with the indicator of every balanced permutation constructed here. Hence the span of the differences is the orthogonal complement of $\bigotimes_jD_{d_j}^{\perp}$, and its dimension is
+\[
+ N^2-\prod_j\bigl(d_j^2-(d_j-1)\bigr).
+\]
+This gives the last column, since $16^2-15=241$ and $64^2-63=4033$. The dimension count needs the permutations of all block orders: for a single fixed block order the span is in general smaller, as the supplementary check shows for small block sizes. All these vectors have zero row and column sums, so their span meets the span of the row and column sum functionals only in zero. This is linear independence in the ambient coordinates of the squared entries, not independence of nonlinear conditions on the orthogonal group.
+
+\section{Exact verification and implicit application}\label{sec:checks}
+At $\eps=3/500=0.006$ the supplementary verifier gives:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$N$&Distinct squares&$\max|NQ_{ij}^2-1|$&$\Delta/U_N(\eps)$\\\midrule
+16&256&0.005997141&0.986874464\\
+64&4096&0.005997125&0.986445758\\
+256&65536&0.005997124&0.986419079\\\bottomrule
+\end{tabular}
+\end{center}
+The table reports the prescribed-window ratios $\Delta/U_N(\eps)$. At order $16$ this ratio is approximately $0.986874464$, whereas normalization by the observed span gives $\rho(Q)\approx0.988138709$. The guaranteed prescribed-window ratio at this tolerance exceeds $0.994/1.0078>0.9863$. The comparisons were performed on exact rational numbers.
+
+The \href{https://github.com/Bome2017/euler-magic-balanced-transversals/releases/tag/v1.0.0}{archived supplement (v1.0.0)} contains the following exact programs; floating-point numbers are used only for display.
+\begin{itemize}
+\item \texttt{verify.py} (SymPy) recomputes the seed certificates of Section~\ref{sec:estimates} and the binary certificates of Section~\ref{sec:partition}. At orders $16$, $64$ and $256$ it builds $Q$, checks every XOR transversal, all squared-entry gaps, the window and a nonconstant prefix-shift permutation, and applies $Q$ and $Q^{-1}$ implicitly. At order $16$ it also checks the dense Gram matrix and agreement of dense and implicit multiplication.
+\item \texttt{seed\_check.py} (SymPy) and \texttt{reindex\_checks.py} (standard library only) reconstruct the seed and the binary maps independently; the former also recomputes the seed certificates and the recurrence inequalities. The latter checks all $64$ allowed tensor Fourier basis arrays at order $16$ and all $512$ at order $64$, together with all translations.
+\item \texttt{witness\_N16.py} (standard library only) rebuilds the order-$16$ matrix at $\eps=3/500$ from scratch and writes it, as an integer matrix with its denominator, to \texttt{N16\_exact\_\allowbreak witness.json}.
+\item \texttt{check\_prefix\_counts.py} (standard library only) enumerates the prefix-shift permutations of Section~\ref{sec:more} for small block sizes and compares their number and the rank of their difference space with the formulas there.
+\item \texttt{check\_order4.py} (SymPy) checks the identities and the twelve pairings in the proof of Proposition~\ref{prop:four}, as polynomial identities, and the witness $Q_0$.
+\end{itemize}
+The finite tables are not the proof for unbounded $k$; that is given by Sections~\ref{sec:partition}--\ref{sec:spacing}.
+
+\begin{remark}
+To apply $Q$, apply each order-four factor along its tensor axis and then permute the rows. Each axis needs $N/4$ products with a $4\times4$ matrix, and the binary row map consists of fixed blocks of at most six bits. Hence $Q$ and $Q^{-1}=Q^{\mathsf T}$ can be applied with $O(N\log N)$ arithmetic operations, $16k$ stored rational seed entries and $O(N)$ working storage, without forming a dense matrix. For fixed rational $\eps$, the reciprocal recurrence $1/x_{j+1}=16/x_j+272$ shows that each $x_j$ has $O(k+j)$ bits, so the seed coefficients need $O(k^2)$ bits in total. This is a count of arithmetic operations, not a bound on bit complexity.
+\end{remark}
+
+\section{Order four}\label{sec:four}
+For $s\in\F_2^2$ and a quaternion $v=(v_0,v_1,v_2,v_3)$, with coordinates indexed by $\F_2^2$ as in Section~\ref{sec:seed}, put
+\[
+ D_s(v)=\sum_{i\in\F_2^2}(-1)^{s\cdot i}v_i^2,
+\]
+so that $D_1(v)=v_0^2-v_1^2+v_2^2-v_3^2$, $D_2(v)=v_0^2+v_1^2-v_2^2-v_3^2$ and $D_3(v)=v_0^2-v_1^2-v_2^2+v_3^2$.
+
+\begin{proposition}\label{prop:four}
+Let $Q$ be a real orthogonal matrix of order $4$ with
+\[
+ \sum_{x\in\F_2^2}Q_{x,x\oplus c}^2=1\qquad\text{for every }c\in\F_2^2 .
+\]
+Then $Q$ has at most eight distinct squared entries. The bound is attained by the rational matrix
+\[
+ Q_0=\frac1{425}\begin{pmatrix}
+ 216&-106&-258&-237\\
+ 237&258&-106&216\\
+ 218&-288&141&174\\
+ -174&-141&-288&218
+ \end{pmatrix}.
+\]
+\end{proposition}
+\begin{proof}
+Changing the sign of a row changes neither $B=Q\circ Q$ nor the hypothesis, so we may assume $\det Q=1$. The matrices $L(a)$ and $R(b)$ of Section~\ref{sec:seed} represent $x\mapsto ax$ and $x\mapsto xb$ on quaternions, so they commute, and every element of $SO(4)$ has the form $L(a)R(b)$ with $a,b$ unit quaternions. Write $Q=L(a)R(b)$. Expanding gives
+\[
+ (WBW)_{ss}=4D_s(a)D_s(b)\qquad(s=1,2,3);
+\]
+the cases $s=2,3$ were displayed in Section~\ref{sec:seed}. Since $\wt B(s,s)=(WBW)_{ss}/16$ for $N=4$, Section~\ref{sec:intro-latin} shows that the hypothesis is equivalent to $D_s(a)D_s(b)=0$ for $s=1,2,3$. Hence one of $a,b$, call it $v$, satisfies $D_s(v)=D_t(v)=0$ for two distinct $s,t\ne0$. Adding and subtracting these two equations, $\{s,t\}=\{2,3\}$ gives $v_0^2=v_2^2$ and $v_1^2=v_3^2$; $\{s,t\}=\{1,2\}$ gives $v_0^2=v_3^2$ and $v_1^2=v_2^2$; and $\{s,t\}=\{1,3\}$ gives $v_0^2=v_1^2$ and $v_2^2=v_3^2$. So, with signs $\sigma,\tau\in\{\pm1\}$, the quaternion $v$ has one of the forms in the first column below. Expanding $B$ for each of these twelve forms shows, identically in $p$, $q$ and the other quaternion, that the rows of $B$ (if $v=a$), or its columns (if $v=b$), fall into two pairs with equal multisets of entries:
+\begin{center}
+\begin{tabular}{lcc}\toprule
+$v$&$\sigma=\tau$&$\sigma\ne\tau$\\\midrule
+$(p,q,\sigma p,\tau q)$&$\{0,1\},\{2,3\}$&$\{0,3\},\{1,2\}$\\
+$(p,q,\sigma q,\tau p)$&$\{0,2\},\{1,3\}$&$\{0,1\},\{2,3\}$\\
+$(p,\sigma p,q,\tau q)$&$\{0,3\},\{1,2\}$&$\{0,2\},\{1,3\}$\\\bottomrule
+\end{tabular}
+\end{center}
+Two rows, or two columns, therefore contain every distinct entry of $B$, so there are at most eight. For $Q_0$ one checks directly that $Q_0Q_0^{\mathsf T}=I$, that all four XOR sums equal one, and that exactly eight of the squared entries are distinct.
+\end{proof}
+
+So among the orders $4^k$ with $k\ge1$, the order $16$ of Theorem~\ref{thm:main} is the smallest that admits an orthogonal matrix with distinct squared entries balanced on all XOR translates. Put differently, a proper orthogonal matrix of order four has at most two of the three coefficients $\wt B(s,s)$, $s\ne0$, equal to zero; the seed of Section~\ref{sec:seed} has two. The proposition concerns XOR translates only and says nothing about the cyclic translates $x\mapsto x+c\bmod 4$.
+
+\section{Remarks and questions}
+A direct replacement of the ternary index field of~\cite{tensor} by $\F_4$, with a support-changing condition for every nonzero vector, is not available: Alon and Tarsi~\cite{alontarsi} proved that every nonsingular matrix over a field whose order is a proper prime power, such as $\F_4$, has a nowhere-zero vector whose image is also nowhere zero. The binary maps used here work with two-bit blocks and the extra zeros of the seed, and make no such universal support assertion.
+
+\begin{enumerate}
+\item Proposition~\ref{prop:fermat} is an obstruction only over $\Q$. We have not investigated which orders admit real orthogonal matrices whose $N^2$ squared entries are distinct and form an arithmetic progression.
+\item Paper IV~\cite{iv} extends full XOR balance and prescribed-window separation to all dyadic orders at least eight. The present estimate remains stronger on powers of four in its stated range. Quantitative bounds with balanced Latin classes in other orders remain a question.
+\end{enumerate}
+
+\section*{Acknowledgements}
+ChatGPT assisted with the mathematical derivations and manuscript preparation. Claude assisted with research and verification. Codex reproduced the exact checks and prepared the archival materials. The author takes responsibility for the statements, proofs and final text.
+
+\begin{thebibliography}{99}
+\bibitem{alexeev} B. Alexeev, J. Jasper and D. G. Mixon, \emph{Asymptotically optimal approximate Hadamard matrices}, preprint (2025), \href{https://arxiv.org/abs/2511.14653}{arXiv:2511.14653}.
+\bibitem{alontarsi} N. Alon and M. Tarsi, \emph{A nowhere-zero point in linear mappings}, Combinatorica \textbf{9} (1989), 393--395. \href{https://doi.org/10.1007/BF02125351}{doi:10.1007/BF02125351}.
+\bibitem{banica} T. Banica, I. Nechita and K. \.Zyczkowski, \emph{Almost Hadamard matrices: general theory and examples}, Open Syst. Inf. Dyn. \textbf{19} (2012), no.~4, article 1250024, 26 pp. \href{https://arxiv.org/abs/1202.2025}{arXiv:1202.2025}.
+\bibitem{bengtsson} I. Bengtsson, \AA. Ericsson, M. Ku\'s, W. Tadej and K. \.Zyczkowski, \emph{Birkhoff's polytope and unistochastic matrices, $N=3$ and $N=4$}, Comm. Math. Phys. \textbf{259} (2005), 307--324. \href{https://doi.org/10.1007/s00220-005-1392-8}{doi:10.1007/s00220-005-1392-8}.
+\bibitem{boyer} C. Boyer, \emph{Some notes on the magic squares of squares problem}, Math. Intelligencer \textbf{27} (2005), no.~2, 52--64. \href{https://doi.org/10.1007/BF02985794}{doi:10.1007/BF02985794}.
+\bibitem{chen} J. Chen and P. Dey, \emph{The $4\times4$ orthostochastic variety}, preprint (2020), \href{https://arxiv.org/abs/2001.10691}{arXiv:2001.10691}.
+\bibitem{conrad} K. Conrad, \emph{Arithmetic progressions of four squares}, expository note, \url{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/4squarearithprog.pdf}.
+\bibitem{delascuevas} G. De las Cuevas, T. Netzer and I. Valentiner-Branth, \emph{Magic squares: Latin, semiclassical and quantum}, J. Math. Phys. \textbf{64} (2023), 022201. \href{https://doi.org/10.1063/5.0127393}{doi:10.1063/5.0127393}.
+\bibitem{euler1770} L. Euler, \emph{Problema algebraicum ob affectiones prorsus singulares memorabile}, Novi Comment. Acad. Sci. Petropol. \textbf{15} (1770), 75--106 (published 1771); Opera Omnia I.6, 287--315 (E407).
+\bibitem{jaming} P. Jaming and M. Matolcsi, \emph{On the existence of flat orthogonal matrices}, preprint (2015), \href{https://arxiv.org/abs/1505.03668}{arXiv:1505.03668}.
+\bibitem{kishore} A. Kishore, \emph{A Proper Euler Magic Matrix of Order 7 and Arithmetic Obstructions}, version~1.0.0 (27 November 2026), \href{https://doi.org/10.5281/zenodo.24590093}{doi:10.5281/zenodo.24590093}.
+\bibitem{kominers} S. D. Kominers, \emph{A proper Euler magic matrix of order $5$}, preprint (2026), \href{https://arxiv.org/abs/2607.19416}{arXiv:2607.19416}.
+\bibitem{kumar} A. Kumar, R. Kumar, S. Maitra and U. Mandal, \emph{On construction of approximate real mutually unbiased bases for an infinite class of dimensions $d\not\equiv0\bmod4$}, preprint (2025), \href{https://arxiv.org/abs/2507.07028}{arXiv:2507.07028}.
+\bibitem{lorch} J. Lorch, \emph{Linear type-$p$ most-perfect squares}, preprint (2017), \href{https://arxiv.org/abs/1712.09600}{arXiv:1712.09600}.
+\bibitem{householder} S. S. Mehat, \emph{Householder Families of Proper Euler Magic Matrices}, \href{https://arxiv.org/abs/2612.14690v1}{arXiv:2612.14690v1} (2026), with \href{https://github.com/Bome2017/euler-magic-householder-families}{computational supplement}.
+\bibitem{iv} S. S. Mehat, \emph{Quantitatively proper orthogonal matrices in dyadic orders}, Paper IV, 11 December 2026, \href{https://github.com/Bome2017/euler-magic-dyadic-orders/releases/tag/v1.0.0}{release v1.0.0}.
+\bibitem{six} S. S. Mehat, \emph{A proper Euler magic matrix of order $6$}, preprint (2026), \href{https://arxiv.org/abs/2608.15318}{arXiv:2608.15318}.
+\bibitem{tensor} S. S. Mehat, \emph{Tensor constructions for Euler magic matrices and proper examples of orders 9, 27, 81 and 243}, preprint (2026), \href{https://arxiv.org/abs/2609.05530}{arXiv:2609.05530}.
+\bibitem{muller} P. M\"uller, \emph{On Euler's magic matrices of sizes $3$ and $8$}, Acta Arith. \textbf{222} (2026), 71--82. \href{https://doi.org/10.4064/aa250422-2-8}{doi:10.4064/aa250422-2-8}.
+\bibitem{oswald} N. Oswald and J. Steuding, \emph{A hidden orthogonal Latin square in a work of Euler from 1770}, Math. Intelligencer \textbf{42} (2020), no.~4, 23--29. \href{https://doi.org/10.1007/s00283-019-09959-8}{doi:10.1007/s00283-019-09959-8}.
+\bibitem{pirsic} \'I. Pirsic, \emph{A parametrization of $8\times8$ magic squares of squares through octonionic multiplication}, preprint (2019), \href{https://arxiv.org/abs/1908.00838}{arXiv:1908.00838}.
+\end{thebibliography}
+\end{document}

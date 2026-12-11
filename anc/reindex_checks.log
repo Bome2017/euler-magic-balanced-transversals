@@ -1,0 +1,8 @@
+k=2: all 64 tensor Fourier basis elements, all 16 translations: PASS
+k=2: rational unit seeds, 256 distinct products, all 16 exact balanced transversals: PASS
+L frequency columns = [6, 11, 5, 15] R row columns = [14, 11, 13, 10]
+k=3: all 512 tensor Fourier basis elements, all 64 translations: PASS
+k=3: rational unit seeds, 4096 distinct products, all 64 exact balanced transversals: PASS
+L frequency columns = [37, 58, 27, 6, 38, 10] R row columns = [5, 62, 25, 38, 6, 19]
+Direct sums of these two maps certify every exponent k >= 2 by the written block argument.
+python3 -I reindex_checks.py  0.13s user 0.01s system 98% cpu 0.139 total

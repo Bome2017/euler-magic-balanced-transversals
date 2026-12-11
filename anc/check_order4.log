@@ -1,0 +1,50 @@
+PASS (WBW)_11 = 4 D_1(a) D_1(b)
+PASS (WBW)_22 = 4 D_2(a) D_2(b)
+PASS (WBW)_33 = 4 D_3(a) D_3(b)
+PASS L(a) R(b) = R(b) L(a)
+PASS L, R orthogonal up to the norm
+PASS XOR sum c=0 equals Walsh diagonal expansion
+PASS XOR sum c=1 equals Walsh diagonal expansion
+PASS XOR sum c=2 equals Walsh diagonal expansion
+PASS XOR sum c=3 equals Walsh diagonal expansion
+PASS D_2=D_3=0 at (p, q, p, q)
+PASS a=(p, q, p, q): row classes [[0, 1], [2, 3]]
+PASS b=(p, q, p, q): column classes [[0, 1], [2, 3]]
+PASS D_2=D_3=0 at (p, q, p, -q)
+PASS a=(p, q, p, -q): row classes [[0, 3], [1, 2]]
+PASS b=(p, q, p, -q): column classes [[0, 3], [1, 2]]
+PASS D_2=D_3=0 at (p, q, -p, q)
+PASS a=(p, q, -p, q): row classes [[0, 3], [1, 2]]
+PASS b=(p, q, -p, q): column classes [[0, 3], [1, 2]]
+PASS D_2=D_3=0 at (p, q, -p, -q)
+PASS a=(p, q, -p, -q): row classes [[0, 1], [2, 3]]
+PASS b=(p, q, -p, -q): column classes [[0, 1], [2, 3]]
+PASS D_1=D_2=0 at (p, q, q, p)
+PASS a=(p, q, q, p): row classes [[0, 2], [1, 3]]
+PASS b=(p, q, q, p): column classes [[0, 2], [1, 3]]
+PASS D_1=D_2=0 at (p, q, -q, p)
+PASS a=(p, q, -q, p): row classes [[0, 1], [2, 3]]
+PASS b=(p, q, -q, p): column classes [[0, 1], [2, 3]]
+PASS D_1=D_2=0 at (p, q, q, -p)
+PASS a=(p, q, q, -p): row classes [[0, 1], [2, 3]]
+PASS b=(p, q, q, -p): column classes [[0, 1], [2, 3]]
+PASS D_1=D_2=0 at (p, q, -q, -p)
+PASS a=(p, q, -q, -p): row classes [[0, 2], [1, 3]]
+PASS b=(p, q, -q, -p): column classes [[0, 2], [1, 3]]
+PASS D_1=D_3=0 at (p, p, q, q)
+PASS a=(p, p, q, q): row classes [[0, 3], [1, 2]]
+PASS b=(p, p, q, q): column classes [[0, 3], [1, 2]]
+PASS D_1=D_3=0 at (p, p, q, -q)
+PASS a=(p, p, q, -q): row classes [[0, 2], [1, 3]]
+PASS b=(p, p, q, -q): column classes [[0, 2], [1, 3]]
+PASS D_1=D_3=0 at (p, -p, q, q)
+PASS a=(p, -p, q, q): row classes [[0, 2], [1, 3]]
+PASS b=(p, -p, q, q): column classes [[0, 2], [1, 3]]
+PASS D_1=D_3=0 at (p, -p, q, -q)
+PASS a=(p, -p, q, -q): row classes [[0, 3], [1, 2]]
+PASS b=(p, -p, q, -q): column classes [[0, 3], [1, 2]]
+PASS witness: M M^T = 425^2 I
+PASS witness: all four XOR sums equal 425^2
+PASS witness: 8 distinct squared entries
+ALL PASS
+python3 -I check_order4.py  0.84s user 0.05s system 99% cpu 0.900 total

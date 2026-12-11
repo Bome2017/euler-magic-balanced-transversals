@@ -1,0 +1,10 @@
+Seed polynomial Gram, two Walsh zeros, flat point, all odd slopes -15..15: PASS
+Interval 0<x<=1/1000; exact coefficient margins (rounded): gap 1.467612062, span 1.009152671; energy remainder 20.392212932
+Uniform constants, recurrence17, calibrated tolerance<=0.015: PASS
+Binary map k=2: rank 4, all 15 nonzero characters killed; all 64 tensor character basis tests: PASS
+Binary map k=3: rank 6, all 63 nonzero characters killed; all 512 tensor character basis tests: PASS
+N=  16:      256 distinct squares; all   16 balanced disjoint transversals; max deviation=0.005997141; gap/packing=0.986874464; fast norm+inverse PASS
+N=  64:     4096 distinct squares; all   64 balanced disjoint transversals; max deviation=0.005997125; gap/packing=0.986445758; fast norm+inverse PASS
+N= 256:    65536 distinct squares; all  256 balanced disjoint transversals; max deviation=0.005997124; gap/packing=0.986419079; fast norm+inverse PASS
+All exact checks passed. Infinite-order assertions follow from the written seed, Fourier and telescoping arguments.
+python3 -I verify.py --json results.json  0.50s user 0.07s system 96% cpu 0.585 total

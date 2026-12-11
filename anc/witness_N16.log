@@ -1,0 +1,10 @@
+x1 = 20/53173 x2 = 5/214052
+Row permutation: [0, 14, 11, 5, 13, 3, 6, 8, 10, 4, 1, 15, 7, 9, 12, 2]
+Exact Gram identity, 256 distinct squares, all 16 XOR sums, prescribed window: PASS
+Minimizing cells: (2, 8) (12, 8)
+Prescribed-window ratio: 0.986874463679
+Required ratio: 0.986306806906
+Actual-span ratio: 0.988138709026
+Maximum relative energy deviation: 0.005997140701
+Strict rational comparison: PASS
+python3 -I witness_N16.py  0.04s user 0.01s system 96% cpu 0.050 total

@@ -1,0 +1,8 @@
+factors=(2, 2) N=4: one-order count 8 = formula 8; all orders 12 perms, difference rank 7 (formula 7) PASS
+factors=(2, 4) N=8: one-order count 32 = formula 32; all orders 88 perms, difference rank 25 (formula 25) PASS
+factors=(4, 2) N=8: one-order count 64 = formula 64; all orders 88 perms, difference rank 25 (formula 25) PASS
+factors=(4, 4) N=16: one-order count 1024 = formula 1024; all orders 2032 perms, difference rank 87 (formula 87) PASS
+factors=(2, 2, 2) N=8: one-order count 128 = formula 128; all orders 488 perms, difference rank 37 (formula 37) PASS
+factors=(2, 2, 4) N=16: one-order count 2048 = formula 2048; all orders 46864 perms, difference rank 139 (formula 139) PASS
+ALL PASS
+python3 -I check_prefix_counts.py  21.94s user 0.38s system 99% cpu 22.344 total
