@@ -19,7 +19,7 @@
 \title[Quantitative properness of rational orthogonal matrices]{Quantitative properness and balanced transversal partitions of rational orthogonal matrices}
 \author{Sanjit Singh Mehat}
 \address{Independent Researcher}
-\date{6 December 2026, revised 11 December 2026}
+\date{6 December 2026, revised 11 December 2026 (v1.0.1)}
 \subjclass[2020]{Primary 15B10; Secondary 05B15, 15B51, 11D09}
 \keywords{Euler magic matrix, magic square of squares, orthostochastic matrix, Latin square, transversal, Walsh transform}
 
@@ -331,7 +331,7 @@ because
 For an irrational $\eps$, approximate it from below by rational tolerances. The strict margin between the two bounds in \eqref{eq:ratio}, together with continuity, gives a rational tolerance close enough that its matrix satisfies the conclusion for the original $\eps$. No irrational entries are introduced. Together with Lemma~\ref{lem:fourier}, this proves Theorem~\ref{thm:main}.
 
 \section{Further balanced permutations}\label{sec:more}
-The $N$ XOR translates are not the only balanced permutations. Group the seed factors into the order-$16$ and order-$64$ blocks of the direct-sum construction. Since $P$ is block diagonal, $Q$ is a tensor product of these blocks, and by Lemma~\ref{lem:fourier} each block has its own full partition by XOR translates.
+When the construction has at least two blocks, it yields balanced permutations beyond the $N$ XOR translates. Group the seed factors into the order-$16$ and order-$64$ blocks of the direct-sum construction. Since $P$ is block diagonal, $Q$ is a tensor product of these blocks, and by Lemma~\ref{lem:fourier} each block has its own full partition by XOR translates.
 
 Fix an order of the blocks, with sizes $d_1,\ldots,d_m$ in that order. For each block choose a local XOR shift as an arbitrary function of the input digits of the earlier blocks. The resulting map is a permutation, since its input digits can be recovered one block at a time from its output. Its transversal sum is one: sum over the digit of the last block first, where the earlier digits fix a balanced local permutation, and repeat backwards. Distinct shift functions give distinct permutations, so one block order already gives
 \[
@@ -369,9 +369,9 @@ $N$&Distinct squares&$\max|NQ_{ij}^2-1|$&$\Delta/U_N(\eps)$\\\midrule
 \end{center}
 The table reports the prescribed-window ratios $\Delta/U_N(\eps)$. At order $16$ this ratio is approximately $0.986874464$, whereas normalization by the observed span gives $\rho(Q)\approx0.988138709$. The guaranteed prescribed-window ratio at this tolerance exceeds $0.994/1.0078>0.9863$. The comparisons were performed on exact rational numbers.
 
-The \href{https://github.com/Bome2017/euler-magic-balanced-transversals/releases/tag/v1.0.0}{archived supplement (v1.0.0)} contains the following exact programs; floating-point numbers are used only for display.
+The \href{https://github.com/Bome2017/euler-magic-balanced-transversals}{supplementary repository} contains the following exact programs; floating-point numbers are used only for display.
 \begin{itemize}
-\item \texttt{verify.py} (SymPy) recomputes the seed certificates of Section~\ref{sec:estimates} and the binary certificates of Section~\ref{sec:partition}. At orders $16$, $64$ and $256$ it builds $Q$, checks every XOR transversal, all squared-entry gaps, the window and a nonconstant prefix-shift permutation, and applies $Q$ and $Q^{-1}$ implicitly. At order $16$ it also checks the dense Gram matrix and agreement of dense and implicit multiplication.
+\item \texttt{verify.py} (SymPy) recomputes the seed certificates of Section~\ref{sec:estimates} and the binary certificates of Section~\ref{sec:partition}. At orders $16$, $64$ and $256$ it builds $Q$, checks every XOR transversal, all squared-entry gaps and the window, and applies $Q$ and $Q^{-1}$ implicitly. It also checks the permutation from the prefix-shift rule. At orders $16$ and $64$ this is the fixed XOR shift by $3$. At order $256$ the shift of the second block depends on the first block. At order $16$ it also checks the dense Gram matrix and agreement of dense and implicit multiplication.
 \item \texttt{seed\_check.py} (SymPy) and \texttt{reindex\_checks.py} (standard library only) reconstruct the seed and the binary maps independently; the former also recomputes the seed certificates and the recurrence inequalities. The latter checks all $64$ allowed tensor Fourier basis arrays at order $16$ and all $512$ at order $64$, together with all translations.
 \item \texttt{witness\_N16.py} (standard library only) rebuilds the order-$16$ matrix at $\eps=3/500$ from scratch and writes it, as an integer matrix with its denominator, to \texttt{N16\_exact\_\allowbreak witness.json}.
 \item \texttt{check\_prefix\_counts.py} (standard library only) enumerates the prefix-shift permutations of Section~\ref{sec:more} for small block sizes and compares their number and the rank of their difference space with the formulas there.

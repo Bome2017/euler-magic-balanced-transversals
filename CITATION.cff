@@ -5,7 +5,7 @@ authors:
 - family-names: Mehat
   given-names: Sanjit Singh
   affiliation: Independent Researcher
-version: 1.0.0
+version: 1.0.1
 abstract: Accompanying manuscript and verification materials for Paper III. The manuscript is licensed under
   CC BY 4.0. Apache-2.0 covers original mathematical verification code. See RIGHTS.md for scope and third-party
   terms.
@@ -18,9 +18,8 @@ preferred-citation:
     affiliation: Independent Researcher
   year: 2026
   month: 12
-  notes: Paper III, consolidated manuscript edition of 11 December 2026.
-  url: https://github.com/Bome2017/euler-magic-balanced-transversals/releases/tag/v1.0.0
-  version: 1.0.0
-date-released: '2026-12-11'
+  notes: Paper III, editorial revision v1.0.1 of the 11 December 2026 manuscript.
+  url: https://github.com/Bome2017/euler-magic-balanced-transversals
+  version: 1.0.1
 repository-code: https://github.com/Bome2017/euler-magic-balanced-transversals
-url: https://github.com/Bome2017/euler-magic-balanced-transversals/releases/tag/v1.0.0
+url: https://github.com/Bome2017/euler-magic-balanced-transversals

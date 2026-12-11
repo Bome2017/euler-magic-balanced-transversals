@@ -165,7 +165,7 @@ def check_numeric(k,eps):
  if k==2:
   assert y==[sum(entry(i,j)*v[j]for j in range(N))for i in range(N)]
   assert all(sum(entry(i,z)*entry(j,z)for z in range(N))==(den if i==j else 0)for i in range(N)for j in range(N))
- # One prefix-dependent macro shift permutation as an explicit nonconstant example.
+ # This is XOR by 3 with one block; later block shifts depend on the prefix.
  sizes=macro_sizes(k);dims=[4**j for j in sizes]
  columns=[]
  for i in range(N):
